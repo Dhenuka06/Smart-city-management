@@ -1,0 +1,54 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+<title>Smart City Dashboard</title> 
+<meta charset="UTF-8" /> 
+<meta name="viewport" content="width=device-width, initial-scale=1"> 
+<link rel="stylesheet" href="assets/style.css"> 
+</head> 
+<body> 
+ 
+<div class="frosted-glass" style="width: 100%; max-width: 1100px;"> 
+ 
+    <h2> Smart City Dashboard</h2> 
+ 
+    <nav> 
+        <!-- Updated buttons to navigate to new dedicated pages --> 
+        <button onclick="window.location.href='traffic.html'" 
+id="trafficBtn">Traffic</button> 
+        <button onclick="window.location.href='waste.html'" 
+id="wasteBtn">Waste</button> 
+        <button onclick="window.location.href='utility.html'" 
+id="utilityBtn">Utility</button> 
+        <button onclick="window.location.href='citizen.html'" 
+id="citizenBtn">Citizen Services</button> 
+        <button onclick="window.location.href='admin.html'" 
+id="adminBtn">Admin</button> 
+        <button onclick="logout()" style="background: linear- 
+            gradient(90deg, #d6e6fb,#efe6fd); margin
+left:30px;">Logout</button> 
+    </nav> 
+     
+    <!-- Dashboard Overview Content (Replaces all the old section divs) --> 
+    <div class="module-card"> 
+        <h3>System Overview</h3> 
+        <p>Welcome to the UrbanSync Smart City Management Dashboard. Use the 
+navigation buttons above to access detailed module views on dedicated 
+pages.</p> 
+        <div class="tag">Real-time Data Sync</div> 
+        <div class="tag">Security Level: High</div> 
+        <div class="tag">Active Modules: 5</div> 
+        <p style="margin-top: 1.5rem; color: var(--text-secondary); font-size: 
+0.95rem;"> 
+            <em>Select a module above to view the detailed management 
+page.</em> 
+        </p> 
+    </div> 
+ 
+</div> 
+ 
+<script src="assets/script.js"></script> 
+<!-- Removed all inline script for showSection as it is no longer needed --> 
+ 
+</body> 
+</html> 

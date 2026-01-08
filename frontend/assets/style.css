@@ -1,0 +1,256 @@
+/* frontend/assets/style.css */
+
+@import
+url('https://fonts.googleapis.com/css?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600&family=Inter:wght@400;600&display=swap');
+/* Shibuya / Neo-Tokyo Inspired Color Palette */
+
+:root {
+    --bg-dark: #12121e; /* Deep dark background */
+    --bg-dark-secondary: #1e1e2d; /* Slightly lighter dark for contrast */
+    --neon-blue: #00ffff; /* Primary Neon Accent */
+    --neon-pink: #ff007f; /* Secondary Neon Accent */
+    --neon-green: #00ff00; /* Tertiary Neon Accent */
+    --glass-bg: rgba(30, 30, 50, 0.7); /* Darker, less opaque glass */
+    --glass-blur: 25px;
+    --glass-border: 1.5px solid rgba(0, 255, 255, 0.2); /* Neon border */
+    --shadow-strong: 0 8px 48px 0 rgba(0, 255, 255, 0.3); /* Glowing shadow */
+    --shadow-soft: 0 2px 16px 0 rgba(0, 255, 255, 0.15);
+    --text-primary: #f0f0f0; /* Light text for readability */
+    --text-secondary: #a9a9b7; /* Dim secondary text */
+    --accent: var(--neon-blue);
+    --accent-hover: var(--neon-pink);
+}
+
+html, body {
+    min-height: 100%;
+    margin: 0; padding: 0;
+    /* Dark background for the Neo-Tokyo theme */
+    background: var(--bg-dark);
+    font-family: 'Inter', 'Rajdhani', Arial, sans-serif;
+    box-sizing: border-box;
+    color: var(--text-primary);
+    overflow-x: hidden;
+}
+/* Moving Background Pattern (Digital Rain/Static) */
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    position: relative;
+}
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Subtle neon gradient overlay */
+    background: radial-gradient(circle at center, rgba(0, 255, 255, 0.05) 0%,
+    rgba(18, 18, 30, 1) 70%);
+    opacity: 0.7;
+    z-index: 0;
+}
+/* Subtle background animation for movement */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 200%;
+    background: repeating-linear-gradient(
+        135deg,
+        rgba(0, 255, 255, 0.02),
+        rgba(0, 255, 255, 0.02) 1px,
+        transparent 1px,
+        transparent 10px
+    );
+    animation: move-bg 15s linear infinite;
+    z-index: 0;
+    pointer-events: none;
+}
+@keyframes move-bg {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(-50%,-50%); }
+}
+/* Frosted Glass Effect (Updated for dark theme) */
+.frosted-glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var (--glass-blur ));
+    -webkit-backdrop-filter: blur(var (--glass-blur));
+    border: var(--glass-border);
+    border-radius: 22px;
+    box-shadow: var(--shadow-strong);
+    padding: 3rem 2.2rem;
+    margin: 2rem auto;
+    position: relative;
+    z-index: 2;
+    transition: box-shadow 0.25s;
+}
+.frosted-glass:hover, .frosted-glass:focus-within {
+    box-shadow: 0 12px 60px 0 var(--neon-pink);
+}
+h2, h3 {
+    margin: 0 0 1.3rem 0;
+    font-family: 'Orbitron', 'Rajdhani', sans-serif; /* Fancy aggressive font */
+    font-weight: 700;
+    font-size: 2.5rem;
+    color: var(--neon-blue); /* Neon text color */
+    letter-spacing: 0.1em;
+    text-shadow: 0 0 5px rgba(0, 255, 255, 0.5); /* Subtle neon glow */
+}
+h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.8rem;
+    color: var(--text-primary);
+    text-shadow: none;
+    font-family: 'Rajdhani', sans-serif;
+}
+input, button, select, textarea {
+    font-family: 'Inter', 'Rajdhani', Arial, sans-serif;
+    border-radius: 10px;
+    border: none;
+    padding: 0.82em 1.13em;
+    font-size: 1.05rem;
+    margin: 0.5em 0 1em 0;
+    outline: none;
+    background: var(--bg-dark-secondary); /* Dark input background */
+    color: var(--text-primary);
+    box-shadow: var(--shadow-soft);
+    transition: box-shadow 0.18s, border 0.18s;
+}
+input:focus, select:focus, textarea:focus {
+    border: 1.5px solid var(--neon-pink); /* Pink focus glow */
+    box-shadow: 0 0 10px var(--neon-pink);
+}
+button {
+    background: linear-gradient(90deg, var(--neon-blue) 5%, var(--neon-green) 100%);
+    color: var(--bg-dark); /* Dark text on bright button */
+    font-weight: 900;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 2px 14px 0 rgba(0, 255, 255, 0.3);
+    letter-spacing: 2px;
+    position: relative;
+    z-index: 2;
+    transition: background 0.17s, box-shadow 0.17s, transform 0.1s;
+}
+button:hover, button:focus {
+    background: linear-gradient(90deg, var(--neon-pink) 5%, var(--neon-blue) 100%);
+    color: var(--bg-dark);
+    box-shadow: 0 6px 24px 0 var(--neon-pink), 0 2px 8px var(--neon-blue);
+    transform: translateY(-2px);
+}
+nav {
+    display: flex;
+    gap: 1.1em;
+    justify-content: center;
+    margin-bottom: 2.3rem;
+    flex-wrap: wrap;
+}
+nav button {
+    border-radius: 13px;
+    font-family: 'Rajdhani', sans-serif;
+    padding: 0.8em 1.8em;
+    background: var(--bg-dark-secondary); /* Dark button background */
+    color: var(--neon-blue);
+    border: 1.2px solid rgba(0, 255, 255, 0.3);
+    box-shadow: 0 0 8px 0 rgba(0, 255, 255, 0.1);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+nav button.active, nav button:hover {
+    background: linear-gradient(90deg, var(--neon-pink) 10%, var(--neon-blue) 90%);
+    color: var(--bg-dark);
+    border: 2px solid var(--neon-pink);
+    box-shadow: 0 0 15px 0 var(--neon-pink);
+    transform: translateY(0); /* Override standard button hover effect */
+}
+.section {
+    display: none;
+    animation: floatin 1.1s cubic-bezier(.68,-0.55,.27,1.55);
+    padding: 0;
+}
+.section.active {
+    display: block;
+}
+@keyframes floatin {
+    0% { opacity: 0; transform: translateY(25px) scale(0.98);}
+    100% { opacity: 1; transform: none;}
+}
+.module-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var (--glass-blur));
+    -webkit-backdrop-filter: blur(var (--glass-blur));
+    border: 1.3px solid var(--neon-blue);
+    border-radius: 16px;
+    box-shadow: 0 0 25px 0 rgba(0, 255, 255, 0.15); /* Light neon shadow */
+    margin: 1.1rem 0 1.8rem 0;
+    padding: 2rem 1.1rem;
+    font-family: 'Rajdhani', sans-serif;
+    color: var(--text-primary);
+    font-size: 1.06rem;
+    position: relative;
+    z-index: 1;
+    transition: box-shadow 0.2s, border 0.2s;
+}
+.module-card:hover {
+    border: 1.7px solid var(--neon-pink);
+    box-shadow: 0 0 40px 0 rgba(255, 0, 127, 0.25); /* Pink hover glow */
+}
+.module-card h3 {
+    margin-top: 0;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.45rem;
+    color: var(--neon-green); /* Green accent for headings */
+    text-shadow: none;
+}
+.tag {
+    display: inline-block;
+    background: var(--bg-dark);
+    color: var(--neon-blue);
+    border-radius: 8px;
+    padding: 4px 12px;
+    font-size: 0.95rem;
+    margin-right: 7px;
+    margin-bottom: 7px;
+    font-family: 'Inter', sans-serif;
+    border: 1px solid rgba(0, 255, 255, 0.4);
+    box-shadow: 0 0 5px rgba(0, 255, 255, 0.2);
+}
+/* Updated styling for inner data items to match the theme */
+/* This style is inline in script.js, but for consistency in case it was used
+ elsewhere, I'll update the general text styling */
+.footer {
+    color: var(--text-secondary) !important;
+    font-family: 'Rajdhani', sans-serif !important;
+    letter-spacing: 0.1em !important;
+}
+/* Scrollbar */
+/* optional, but helps the theme */
+::-webkit-scrollbar {
+    width: 10px;
+    background: var(--bg-dark-secondary);
+}
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(120deg, var(--neon-blue) 0%, var(--neon-pink) 100%);
+    border-radius: 9px;
+}
+.error {
+    color: var(--neon-pink);
+    font-family: 'Rajdhani', sans-serif;
+    text-align: center;
+    margin: 0.7em 0;
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+}
+@media (max-width: 900px) {
+    .frosted-glass, dashboard-container { padding: 1.1rem 3vw; }
+}
+@media (max-width: 600px) {
+    .frosted-glass,
+    dashboard-container { padding: 0.8rem 0.1rem; border-radius: 0; }
+}

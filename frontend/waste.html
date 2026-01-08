@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+ <html lang="en">
+ <head>
+ <title>Waste Management Details</title>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <link rel="stylesheet" href="assets/style.css">
+ </head>
+ <body>
+ <div class="frosted-glass" style="width: 100%; max-width: 900px;">
+
+ <button onclick="goBack()" style="margin-bottom: 2rem;">&larr;
+ Back to
+ Dashboard</button>
+ <h2>Waste Management Details</h2>
+ <div class="module-card">
+ <h3>Collection Status & Complaints</h3>
+ <p>A detailed view of garbage collection routes, truck dispatch
+ status, and resident complaints.</p>
+ <div class="tag">Garbage Tracking</div>
+ <div class="tag">Complaint System</div>
+ <div id="wasteData" style="margin-top:25px;">
+ <em>Loading waste data...</em>
+ </div>
+ </div>
+ </div>
+ <script src="assets/script.js"></script>
+ <script>
+    // FIX: This section ensures the sample data is loaded reliably.
+    document.addEventListener('DOMContentLoaded', function() {
+        // '🗑️' is used as the icon, and 'wasteData' is the target div ID
+        fetchDemoData('waste', 'wasteData', wasteDemoData, '🗑️'); 
+    });
+ </script>
+
+ </body>
+ </html>

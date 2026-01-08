@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Citizen Services</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="frosted-glass" style="width: 100%; max-width: 1100px;">
+    <button onclick="goBack()" style="margin-bottom: 2rem;">&larr; Back to Dashboard</button>
+    <h2 style="color: var(--neon-green); text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);">Citizen Support & Transparency</h2>
+    <p>File complaints and review public service outcomes.</p>
+
+    <nav>
+        <button id="historyTab" class="active" onclick="showSection('history')">Complaints History</button>
+        <button id="fileTab" onclick="showSection('file')">Helpdesk (File Complaint)</button>
+    </nav>
+
+    <div id="historySection" class="section active">
+        <div id="myComplaintsArea" class="module-card">
+            <h3>My Filed Complaints History</h3>
+            </div>
+
+        <div id="communityComplaintsArea" class="module-card">
+            <h3>Community Complaint Overview (Sample)</h3>
+            </div>
+    </div>
+
+    <div id="fileSection" class="section" style="display:none;">
+        <div class="module-card">
+            <h3>File New Complaint</h3>
+            <form id="complaintForm">
+                <p style="margin-top:1.5rem;">Complaint Text (Required)</p>
+                <textarea id="complaintText" placeholder="Describe the issue (e.g., Pothole on Main St, Missed garbage pickup)" rows="4" style="width: 100%;"></textarea>
+                
+                <p>Full Name (Required)</p>
+                <input type="text" id="fullName" placeholder="Your Name" style="width: 100%;">
+                
+                <p>Address (Required)</p>
+                <input type="text" id="address" placeholder="Your Address / Location of Issue" style="width: 100%;">
+                
+                <p>Contact (Required)</p>
+                <input type="tel" id="contact" placeholder="Email or Phone Number" style="width: 100%;">
+                
+                <button type="button" id="submitComplaintBtn" style="margin-top:1.5rem; width: 100%;">Submit Complaint</button>
+            </form>
+        </div>
+    </div>
+
+</div>
+
+<script src="assets/script.js"></script>
+<script>
+// --- FRONTEND MOCK DATA (To perfectly match the provided screenshots) ---
+const MY_FILED_COMPLAINTS = [
+    {
+        id: '65f6c0a0', dateFiled: '10/12/2025', complaintText: 'Water pipe leak on main street, causing significant flooding....',
+        status: 'Solved', dateSolved: '10/17/2025'
+    },
+    {
+        id: '65f6c0a0', dateFiled: '11/1/2025', complaintText: 'Street lamp broken outside my house (Unit 4B). Total darkness at night...',
+        status: 'Pending', dateSolved: 'N/A'
+    }
+];
+
+const COMMUNITY_COMPLAINTS_OVERVIEW = [
+    {
+        id: '65f6c0a0', dateFiled: '11/6/2025', complaintText: 'Uncollected garbage near market area causing smell and pests....',
+        status: 'Pending', dateSolved: 'N/A'
+    },
+    {
+        id: '65f6c0a0', dateFiled: '11/9/2025', complaintText: 'Loud construction noise past 10 PM in Sector 10 zoning violation....',
+        status: 'Solved', dateSolved: '11/10/2025'
+    },
+    {
+        id: '65f6c0a0', dateFiled: '9/22/2025', complaintText: 'Missing manhole cover on walking path, posing a hazard....',
+        status: 'Solved', dateSolved: '10/2/2025'
+    }
+];
+
+// --- CORE LOGIC TO GENERATE TABLES (Refined for perfect styling) ---
+
+function formatStatusTag(status) {
+    const color = status === 'Solved' ? 'var(--neon-green)' : 'var(--neon-pink)';
+    // Use an inline style that mimics the .tag style but ensures the background color is solid
+    return `<span style="color: var(--bg-dark); background: ${color}; padding: 4px 12px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; display: inline-block; box-shadow: none;">${status}</span>`;
+}
+
+/**
+ * Generates the HTML table for complaints, styled to match the screenshot.
+ */
+function generateComplaintsTable(data, targetId) {
+    const el = document.getElementById(targetId);
+    if (!el) return;
+
+    let html = `
+        <style>
+            .complaint-table table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; }
+            .complaint-table th, .complaint-table td { padding: 12px 15px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+            .complaint-table th { color: var(--neon-green); font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; font-weight: 600; }
+        </style>
+        <div class="complaint-table">
+        <table>
+            <thead>
+                <tr>
+                    <th>Complaint ID</th>
+                    <th style="color: var(--neon-pink);">Date Filed</th>
+                    <th>Complaint Summary</th>
+                    <th style="color: var(--neon-green);">Status</th>
+                    <th>Date Solved</th>
+                </tr>
+            </thead>
+            <tbody>`;
+
+    data.forEach(complaint => {
+        html += `<tr>
+            <td style="color: var(--neon-blue);">${complaint.id}</td>
+            <td style="color: var(--neon-pink);">${complaint.dateFiled}</td>
+            <td style="color: var(--text-primary);">${complaint.complaintText}</td>
+            <td>${formatStatusTag(complaint.status)}</td>
+            <td style="color: var(--text-primary);">${complaint.dateSolved}</td>
+        </tr>`;
+    });
+
+    html += '</tbody></table></div>';
+    el.innerHTML = html;
+}
+
+// --- PAGE NAVIGATION / MOCK HANDLERS ---
+
+function handleComplaintSubmit() {
+    const complaintText = document.getElementById('complaintText').value;
+    const fullName = document.getElementById('fullName').value;
+    const address = document.getElementById('address').value;
+    const contact = document.getElementById('contact').value;
+    
+    if (!complaintText || !fullName || !address || !contact) {
+        alert('All fields must be filled out to file a complaint.');
+        return;
+    }
+    
+    // MOCK SUCCESS
+    alert('Complaint successfully filed! (Backend submission disabled for demo)');
+    document.getElementById('complaintForm').reset();
+}
+
+function showSection(sectionId) {
+    document.querySelectorAll('.section').forEach(el => {
+        el.style.display = 'none';
+        el.classList.remove('active');
+    });
+    document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
+    
+    const targetSection = document.getElementById(sectionId + 'Section');
+    const targetButton = document.getElementById(sectionId + 'Tab');
+    
+    if(targetSection) {
+        targetSection.style.display = 'block';
+        targetSection.classList.add('active');
+    }
+    if(targetButton) {
+        targetButton.classList.add('active');
+    }
+}
+
+// --- INITIAL PAGE LOAD ---
+window.onload = function() {
+    // 1. Generate the complaints history tables using mock data
+    generateComplaintsTable(MY_FILED_COMPLAINTS, 'myComplaintsArea');
+    generateComplaintsTable(COMMUNITY_COMPLAINTS_OVERVIEW, 'communityComplaintsArea');
+    
+    // 2. Attach the submit function to the form button
+    document.getElementById('submitComplaintBtn').onclick = handleComplaintSubmit;
+    
+    // 3. Ensure the correct section is shown initially
+    showSection('history'); 
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<title>Smart City Demo Login</title>
+
+<meta charset="UTF-8" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+
+<body>
+
+<div class="frosted-glass" style="max-width:350px;width:100%;">
+    <h2>
+    Smart City Demo</h2>
+
+    <button id="loginBtn" style="margin-top:2rem;">Login</button>
+    
+    <div class="footer" style="margin-top:2.3rem;color:#7b8aad;font-family: 'Manrope', sans-serif; text-align:center; font-size:1rem; letter-spacing:0.05em;">Powered by the City of Tomorrow</div>
+
+</div>
+
+<script>
+
+document.getElementById('loginBtn').onclick = function() {
+    localStorage.setItem('token', 'demo-token');
+    localStorage.setItem('role', 'admin');
+    // FIX: Redirect only happens when the button is clicked
+    window.location.href = 'dashboard.html'; 
+};
+
+// REMOVED: window.location = 'dashboard.html'; which caused the immediate redirect
+
+</script>
+
+</body>
+
+</html>

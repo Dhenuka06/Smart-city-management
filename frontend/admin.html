@@ -1,0 +1,41 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+<title>Administration Panel</title> 
+<meta charset="UTF-8" /> 
+<meta name="viewport" content="width=device-width, initial-scale=1"> 
+<link rel="stylesheet" href="assets/style.css"> 
+</head> 
+<body> 
+ 
+<div class="frosted-glass" style="width: 100%; max-width: 900px;"> 
+ 
+    <button onclick="goBack()" style="margin-bottom: 2rem;">&larr; Back to 
+Dashboard</button> 
+ 
+    <h2>Administration Panel</h2> 
+ 
+    <div class="module-card"> 
+        <h3>System Analytics & Control</h3> 
+        <p>High-level system metrics, reports, and administrative control 
+options.</p> 
+        <div class="tag">Analytics</div> 
+        <div class="tag">Reports</div> 
+        <div class="tag">System Control</div> 
+ 
+<!-- Data will be loaded here by script.js --> 
+<div id="adminData" style="margin-top:25px;"> 
+<em>Loading admin data...</em> 
+</div> 
+</div> 
+</div> 
+<script src="assets/script.js"></script> 
+<script> 
+// Call the fetching function specific to this page 
+window.onload = function() { 
+// '⚙️' is used as the icon 
+fetchDemoData('admin', 'adminData', adminDemoData, '⚙️');  
+}; 
+</script> 
+</body> 
+</html>

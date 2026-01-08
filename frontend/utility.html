@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Utility Consumption & Billing</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="frosted-glass" style="width: 100%; max-width: 1100px;">
+<button onclick="goBack()" style="margin-bottom: 2rem;">&larr; Back to Dashboard</button>
+<h2>Consumption & Billing Status</h2>
+<p>A detailed view of energy and water consumption logs and billing records.</p>
+
+<nav>
+    <button id="electricityTab" onclick="showContent('electricity')">Electricity</button>
+    <button id="waterTab" class="active" onclick="showContent('water')">Water</button>
+    <button id="billingTab" onclick="showContent('billing')">Billing</button>
+</nav>
+
+<div id="contentArea">
+    </div>
+
+</div>
+
+<script src="assets/script.js"></script>
+<script>
+// --- FRONTEND MOCK DATA (To perfectly match the provided screenshots) ---
+const MOCK_ELECTRICITY_BILLS = [
+    {
+        month: "October 2025", isCurrent: true, totalBill: 755.50, paid: false,
+        items: [
+            { name: "A/C (200 kWh)", cost: 400.00 },
+            { name: "Lights & Fans (100 kWh)", cost: 150.00 },
+            { name: "Appliances (50 kWh)", cost: 100.00 },
+            { name: "Fixed Charges", cost: 50.00 }
+        ],
+        taxRate: 0.10, taxAmount: 55.50, subtotal: 700.00
+    },
+    {
+        month: "September 2025", isCurrent: false, totalBill: 638.00, paid: true,
+        items: [
+            { name: "A/C (150 kWh)", cost: 300.00 },
+            { name: "Lights & Fans (100 kWh)", cost: 150.00 },
+            { name: "Appliances (40 kWh)", cost: 80.00 },
+            { name: "Fixed Charges", cost: 50.00 }
+        ],
+        taxRate: 0.10, taxAmount: 58.00, subtotal: 580.00
+    }
+];
+
+const MOCK_WATER_BILLS = [
+    {
+        month: "October 2025 (Current)", quantityUsed: '12,000 L', taxSurcharge: 50.00,
+        finalSum: 650.00, status: 'DUE'
+    },
+    {
+        month: "September 2025", quantityUsed: '10,500 L', taxSurcharge: 50.00,
+        finalSum: 575.00, status: 'PAID'
+    },
+    {
+        month: "August 2025", quantityUsed: '11,000 L', taxSurcharge: 50.00,
+        finalSum: 600.00, status: 'PAID'
+    }
+];
+
+const MOCK_CONSOLIDATED_BILLS = [
+    { utilityType: 'Electricity', billingMonth: 'October 2025', dueDate: '15/11/2025', amount: 755.50, status: 'DUE' },
+    { utilityType: 'Water', billingMonth: 'October 2025', dueDate: '20/11/2025', amount: 650.00, status: 'DUE' },
+    { utilityType: 'Electricity', billingMonth: 'September 2025', dueDate: '15/10/2025', amount: 638.00, status: 'PAID' },
+    { utilityType: 'Water', billingMonth: 'September 2025', dueDate: '20/10/2025', amount: 575.00, status: 'PAID' }
+];
+
+// --- CORE LOGIC TO GENERATE TABLES (Refined for perfect styling) ---
+
+// Utility function to format INR
+const formatINR = (amount) => `**₹ ${amount.toFixed(2)}**`;
+const formatCurrency = (amount) => `₹ ${amount.toFixed(2)}`;
+
+function formatStatus(status) {
+    const color = status === 'DUE' ? 'var(--neon-pink)' : 'var(--neon-green)';
+    return `<span class="tag" style="background:${color}; color: var(--bg-dark); font-weight: bold; border: none; box-shadow: none; padding: 4px 12px;">${status}</span>`;
+}
+
+// Function to generate a styled table from an array
+function generateTableHTML(headers, data, headerColor = 'var(--neon-green)') {
+    let html = `
+        <style>
+            .utility-table table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; }
+            .utility-table th, .utility-table td { padding: 12px 15px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+            .utility-table th { color: ${headerColor}; font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; font-weight: 600; }
+        </style>
+        <div class="utility-table">
+        <table>
+            <thead>
+                <tr>${headers.map(h => `<th>${h}</th>`).join('')}</tr>
+            </thead>
+            <tbody>
+                ${data.join('')}
+            </tbody>
+        </table>
+        </div>
+    `;
+    return html;
+}
+
+function generateElectricityTable(data) {
+    let html = '<h3>Electricity Bill History</h3>';
+
+    data.forEach(bill => {
+        const headerColor = bill.isCurrent ? 'var(--neon-pink)' : 'var(--neon-green)';
+        const headerText = bill.month + (bill.isCurrent ? ' (Current) (DUE)' : ' (Paid)');
+        
+        html += `<div class="module-card" style="margin-bottom: 25px;">`;
+        html += `<p style="color: ${headerColor}; font-weight: bold; margin-bottom: 1.5rem;">${headerText}</p>`;
+        
+        let rows = bill.items.map(item => `<tr><td>${item.name}</td><td>${formatCurrency(item.cost)}</td></tr>`);
+
+        // Add calculated rows (Styled to match the screenshot perfectly)
+        rows.push(`<tr style="background: var(--bg-dark-secondary); color: var(--text-primary); font-weight: bold;"><td>**Subtotal**</td><td style="color: var(--text-primary);">${formatINR(bill.subtotal)}</td></tr>`);
+        rows.push(`<tr style="background: var(--bg-dark-secondary); color: var(--text-primary);"><td>Tax/Surcharge (10%)</td><td style="color: var(--text-primary);">₹ ${bill.taxAmount.toFixed(2)}</td></tr>`);
+        // The FINAL CALCULATED AMOUNT row is the key styling point
+        rows.push(`<tr style="color: var(--bg-dark); background: var(--neon-green); font-weight: bold;"><td>**FINAL CALCULATED AMOUNT**</td><td style="color: var(--bg-dark);">${formatINR(bill.totalBill)}</td></tr>`);
+        
+        html += generateTableHTML(['Electric Item', 'Cost (INR)'], rows, 'var(--text-primary)');
+        html += '</div>';
+    });
+    return html;
+}
+
+function generateWaterTable(data) {
+    let html = '<h3>Water Usage History</h3>';
+
+    const rows = data.map(bill => {
+        const monthStyle = bill.status === 'DUE' ? 'color: var(--neon-pink); font-weight: bold;' : '';
+        const amountStyle = bill.status === 'DUE' ? 'color: var(--neon-green); font-weight: bold;' : '';
+        
+        return `<tr>
+            <td style="${monthStyle}">${bill.month}</td>
+            <td>${bill.quantityUsed}</td>
+            <td>₹ ${bill.taxSurcharge.toFixed(2)}</td>
+            <td style="${amountStyle}">${formatINR(bill.finalSum)}</td>
+            <td>${formatStatus(bill.status)}</td>
+        </tr>`;
+    });
+    
+    return html + generateTableHTML(['Month', 'Quantity Used', 'Tax/Surcharge', 'Final Sum Amount (INR)', 'Status'], rows);
+}
+
+function generateConsolidatedTable(data) {
+    let html = '<h3>Bill Payment Status</h3>';
+    
+    const rows = data.map(bill => {
+        const utilityColor = bill.utilityType === 'Water' ? 'var(--neon-green)' : 'var(--text-primary)';
+        const dueDateColor = bill.status === 'DUE' ? 'var(--neon-pink)' : 'var(--text-secondary)';
+        
+        return `<tr>
+            <td style="color: ${utilityColor};">${bill.utilityType}</td>
+            <td>${bill.billingMonth}</td>
+            <td style="color: ${dueDateColor};">${bill.dueDate}</td>
+            <td style="font-weight: bold;">${formatINR(bill.amount)}</td>
+            <td>${formatStatus(bill.status)}</td>
+        </tr>`;
+    });
+    
+    // Set table header color to Neon Green for this table
+    return html + generateTableHTML(['Utility Type', 'Billing Month', 'Due Date', 'Amount (INR)', 'Status'], rows);
+}
+
+// --- TAB SWITCHING LOGIC ---
+
+function showContent(section) {
+    document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
+    document.getElementById(section + 'Tab').classList.add('active');
+
+    const contentArea = document.getElementById('contentArea');
+    contentArea.innerHTML = ''; 
+
+    if (section === 'electricity') {
+        contentArea.innerHTML = generateElectricityTable(MOCK_ELECTRICITY_BILLS);
+    } else if (section === 'water') {
+        contentArea.innerHTML = generateWaterTable(MOCK_WATER_BILLS);
+    } else if (section === 'billing') {
+        contentArea.innerHTML = generateConsolidatedTable(MOCK_CONSOLIDATED_BILLS);
+    }
+}
+
+// Initial load: show the Water tab content
+window.onload = function() {
+    showContent('water');
+};
+</script>
+</body>
+</html>
